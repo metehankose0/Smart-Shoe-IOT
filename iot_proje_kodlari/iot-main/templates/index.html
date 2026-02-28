@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Shoe - Konum Takip ve Risk Analizi</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👟 Smart Shoe - Konum Takip ve Risk Analizi</h1>
+            <div class="header-controls">
+                <button id="refreshBtn" class="btn btn-primary">Yenile</button>
+                <button id="routeBtn" class="btn btn-route">Rota Planla</button>
+            </div>
+        </header>
+
+        <div class="stats-panel">
+            <div class="stat-card">
+                <h3>Toplam Konum</h3>
+                <p id="totalLocations">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Yüksek Risk</h3>
+                <p id="highRiskCount" class="risk-high">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Orta Risk</h3>
+                <p id="mediumRiskCount" class="risk-medium">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Düşük Risk</h3>
+                <p id="lowRiskCount" class="risk-low">0</p>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="map-container">
+                <div id="map"></div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="sidebar-tabs">
+                    <button class="tab-btn active" onclick="showTab('locations')">Konumlar</button>
+                    <button class="tab-btn" onclick="showTab('sensors')">Sensör Verileri</button>
+                </div>
+                <div id="locationsTab" class="tab-content active">
+                    <h2>Konum Listesi</h2>
+                    <div id="locationList" class="location-list"></div>
+                </div>
+                <div id="sensorsTab" class="tab-content">
+                    <h2>Yakınlık Sensörü Verileri</h2>
+                    <div id="sensorList" class="location-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="routeModal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Rota Planlama</h2>
+                <div class="route-inputs">
+                    <div class="input-group">
+                        <label>Başlangıç Noktası:</label>
+                        <input type="text" id="startLocation" placeholder="Enlem, Boylam veya konum seçin">
+                        <button id="selectStartBtn" class="btn btn-small">Haritadan Seç</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Hedef Nokta:</label>
+                        <input type="text" id="endLocation" placeholder="Enlem, Boylam veya konum seçin">
+                        <button id="selectEndBtn" class="btn btn-small">Haritadan Seç</button>
+                    </div>
+                    <button id="calculateRouteBtn" class="btn btn-primary">Rota Hesapla</button>
+                </div>
+                <div id="routeResult" class="route-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
